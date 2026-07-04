@@ -6,9 +6,9 @@ re-genesis, it is stuck on an **abandoned** chain: the old committee no longer
 produces blocks, so your node sits at a frozen height, fails to find peers, or
 quarantines. This guide gets you back onto the current chain.
 
-> **Current chain (2026-07-03):** genesis
-> `0x5d5c36efebc5c18a487f6929313343a37f44562e5941b65d3c262eacf594891e`,
-> release **`protocore v0.3.3-testnet`** (mono-core `92a44932`). The
+> **Current chain (2026-07-04):** genesis
+> `0x25fd542b65f9fabc471a5bd05eb154ef52e56e57a6ea703cc5224574fcb8706e`,
+> release **`protocore v0.3.4-testnet`** (mono-core `81ff5a2d`). The
 > authoritative pin is always
 > [chain-registry / `chains/testnet-69420.toml`](https://github.com/monolythium/chain-registry/blob/master/chains/testnet-69420.toml)
 > (`genesis_hash`, `release_tag`, `binary_sha`). Do not hard-code the values
@@ -73,7 +73,7 @@ A **plain full node** (no bonded seat) has nothing to preserve — skip to §3.
    automatically after the wipe.
 
 The Desktop also keeps `protocore` itself current: after rejoining, use
-**Apply** to move to `v0.3.3-testnet` if you aren't already on it (you do **not**
+**Apply** to move to `v0.3.4-testnet` if you aren't already on it (you do **not**
 re-flash the ISO — see
 [`upgrade-and-storage.md`](./upgrade-and-storage.md#updating-protocore-you-do-not-re-flash-the-iso)).
 
@@ -95,7 +95,7 @@ sudo rm -rf /var/lib/protocore/*        # adjust to your --home path
 
 # 4. Make sure you're on the current release (verify against the registry pin).
 #    Pull the signed release from GitHub and verify its sha256 before installing:
-URL=https://github.com/monolythium/protocore/releases/download/v0.3.3-testnet/protocore-v0.3.3-testnet-x86_64-linux.tar.gz
+URL=https://github.com/monolythium/protocore/releases/download/v0.3.4-testnet/protocore-v0.3.4-testnet-x86_64-linux.tar.gz
 curl -fsSL -o /tmp/p71.tar.gz "$URL"
 # compare against release_tarball_sha256 in chain-registry/chains/testnet-69420.toml
 sha256sum /tmp/p71.tar.gz
@@ -115,8 +115,8 @@ baked genesis, set `PROTOCORE_GENESIS_FALLBACK=fail`.
 ```bash
 curl -s http://127.0.0.1:8545 -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"web3_clientVersion","params":[]}'
-# expect: protocore/v2/v0.3.3-testnet+92a44932
-# (release_tag v0.3.3-testnet / binary_sha 92a44932 in the chain-registry; the
+# expect: protocore/v2/v0.3.4-testnet+81ff5a2d
+# (release_tag v0.3.4-testnet / binary_sha 81ff5a2d in the chain-registry; the
 #  reliable identity check is binary_release_sha256 in
 #  chain-registry/chains/testnet-69420.toml)
 
