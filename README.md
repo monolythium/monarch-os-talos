@@ -185,7 +185,7 @@ _out/monarch-os-talos-v1.13.0-amd64.iso.spdx.json  # via `make sbom`
 | `make validate-talos-certificate-rotation` | JSON validation report | Validates a signed Talos CA/client certificate rotation bundle and optional Desktop post-rotation evidence. |
 | `make test-talos-certificate-rotation` | JSON test report | Verifies Talos certificate rotation payload binding, Desktop-evidence requirement, expiry-window rejection, and unchanged-identity rejection. |
 | `make validate-incident-response` | JSON validation report | Validates a signed incident/freeze/recovery runbook bundle and binds emergency on-chain evidence to the canonical executor contract, method, and selector. Requires `jq`. |
-| `make test-incident-response` | JSON test report | Verifies incident-response validator positive/negative cases for freeze, bridge pause/rollback, and emergency key-rotation executor bindings. |
+| `make test-incident-response` | JSON test report | Verifies incident-response validator positive/negative cases for freeze and emergency key-rotation executor bindings. |
 | `make validate-disaster-recovery` | JSON validation report | Validates a resync, stopped/offline restore, disk replacement, or signing-node reseal manifest. On-chain recovery evidence must bind the node-registry contract, `recoverOperatorNode(bytes32)` selector, peer id, and calldata SHA-256. Requires `jq`; on-chain evidence also requires `sha256sum` and `xxd`. |
 | `make test-disaster-recovery` | JSON test report | Verifies disaster-recovery validator positive/negative cases, including required on-chain recovery evidence and `recoverOperatorNode(peerId)` calldata hash binding. |
 | `make protocore-offline-backup` | `.tar.gz` + evidence JSON | Packages a stopped/offline `/var/lib/protocore` copy, rejects hot/running state, and emits backup evidence for the DR manifest. Requires `tar`, `gzip`, and `jq`. |
@@ -302,7 +302,7 @@ Environment knobs:
 | `RESTORE_OUTPUT_DIR` | unset | Local restore directory for the validated Protocore archive. It must be empty unless it was created by a previous restore marker and `RESTORE_OVERWRITE=true` is set. |
 | `RESTORE_SERVICE_STATE` / `RESTORE_SERVICE_EVIDENCE` | unset | Proof that the target Protocore service is stopped/offline before restore. Running/currently hot restore state is rejected. |
 | `RESTORE_EVIDENCE_OUTPUT` / `RESTORE_OVERWRITE` | sibling restore JSON / `false` | Optional restore evidence path and guarded overwrite flag for replacing a previously marked restore tree/evidence. |
-| `BACKUP_NODE_ID` / `BACKUP_NODE_ROLE` | unset / `archive` | Node identity included in the backup evidence. Role must be `archive`, `operator-signing`, `rpc`, or `bridge`. |
+| `BACKUP_NODE_ID` / `BACKUP_NODE_ROLE` | unset / `archive` | Node identity included in the backup evidence. Role must be `archive`, `operator-signing`, or `rpc`. |
 | `BACKUP_SERVICE_STATE` / `BACKUP_SERVICE_EVIDENCE` | unset | Must prove the backup source was `stopped` or `offline`; running/hot states are rejected. Evidence can be Talos service output or provider snapshot proof. |
 | `BACKUP_OUTPUT_DIR` | `_out/protocore-backups` | Output directory for the backup archive, manifest, and manifest checksum. |
 | `NETWORK_POLICY_METADATA` | unset | Release metadata file used by `make network-firewall-policy` to derive Talos/RPC/P2P ports. Defaults are used when unset. |
