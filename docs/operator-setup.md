@@ -22,7 +22,7 @@ The path is: **verify and boot the signed Monarch OS image (boots into Talos mai
 
 ## 1. Download and verify the signed image
 
-Releases ship from [**github.com/monolythium/monarch-os-talos/releases**](https://github.com/monolythium/monarch-os-talos/releases). `v0.1.9` is the current signed release: it bakes the signed `protocore v0.3.2-testnet` node binary, boots **enrollment-free**, resolves the live genesis from the chain-registry, and syncs as a full node (the chain currently runs `protocore v0.3.4-testnet` — after install, protocore moves to the current release in place via Monarch Desktop's "Apply"; see the note below). Every artifact carries a SHA-256 checksum, a cosign keyless signature (`.sig` + `.pem`), an SPDX SBOM, and a GitHub artifact attestation.
+Releases ship from [**github.com/monolythium/monarch-os-talos/releases**](https://github.com/monolythium/monarch-os-talos/releases). `v0.1.9` is the current signed release: it bakes the signed `protocore v0.3.2-testnet` node binary, boots **enrollment-free**, resolves the live genesis from the chain-registry, and syncs as a full node (the chain currently runs `protocore v0.4.0-testnet` — after install, protocore moves to the current release in place via Monarch Desktop's "Apply"; see the note below). Every artifact carries a SHA-256 checksum, a cosign keyless signature (`.sig` + `.pem`), an SPDX SBOM, and a GitHub artifact attestation.
 
 Verify before you flash — every substrate, every time. Requires [`cosign`](https://github.com/sigstore/cosign) and the [`gh`](https://cli.github.com/) CLI:
 
